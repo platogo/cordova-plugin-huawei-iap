@@ -1,5 +1,5 @@
 /*
-    Copyright 2020-2022. Huawei Technologies Co., Ltd. All rights reserved.
+    Copyright 2020-2024. Huawei Technologies Co., Ltd. All rights reserved.
 
     Licensed under the Apache License, Version 2.0 (the "License")
     you may not use this file except in compliance with the License.
@@ -15,7 +15,7 @@
 */
 
 import { Injectable } from "@angular/core";
-import { Plugin, Cordova, IonicNativePlugin } from "@ionic-native/core";
+import { Plugin, Cordova, AwesomeCordovaNativePlugin } from "@awesome-cordova-plugins/core";
 
 /**
  * @name HMSInAppPurchases
@@ -30,7 +30,7 @@ import { Plugin, Cordova, IonicNativePlugin } from "@ionic-native/core";
   platforms: ["Android"],
 })
 @Injectable()
-export class HMSInAppPurchases extends IonicNativePlugin {
+export class HMSInAppPurchases extends AwesomeCordovaNativePlugin {
   /**
    * Checks whether the currently signed-in HUAWEI ID is located in a country or region where HUAWEI IAP is available.
    * @return {Promise<IsEnvReadyResult>}
@@ -74,12 +74,12 @@ export class HMSInAppPurchases extends IonicNativePlugin {
   /**
    * Creates orders for PMS products, including consumables, non-consumables, and subscriptions.
    * @param purchaseIntent
-   * @return {Promise<PurchaseIntentResult>}
+   * @return {Promise<PurchaseResultInfo>}
    */
   @Cordova({ otherPromise: true })
   createPurchaseIntent(
     purchaseIntentReq: PurchaseIntentReq
-  ): Promise<PurchaseIntentResult> {
+  ): Promise<PurchaseResultInfo> {
     return;
   }
 
@@ -174,7 +174,7 @@ export interface IsSandboxActivatedResult {
   versionFrMarket: string;
   status: Status;
 }
-export interface OwnedPurchasesReq {
+export interface OwnedPurchasesReq extends BaseReq {
   signatureAlgorithm?: string;
   priceType: number;
   continuationToken?: string;
@@ -191,7 +191,7 @@ export interface OwnedPurchasesResult {
   returnCode: number;
   status: Status;
 }
-export interface ProductInfoReq {
+export interface ProductInfoReq extends BaseReq {
   priceType: number;
   productList: string[];
 }
@@ -223,12 +223,11 @@ export interface ProductInfo {
   subFreeTrialPeriod: string;
   subGroupId: string;
 }
-export interface PurchaseIntentReq {
+export interface PurchaseIntentReq extends BaseReq {
   signatureAlgorithm?: string;
   priceType: number;
   productId: string;
   developerPayload: string;
-  reservedInfor: string;
 }
 export interface PurchaseIntentResult {
   returnCode: number;
@@ -244,7 +243,7 @@ export interface PurchaseResultInfo {
   inAppDataSignature: string;
   signatureAlgorithm?: string;
 }
-export interface ConsumeOwnedPurchaseReq {
+export interface ConsumeOwnedPurchaseReq extends BaseReq {
   signatureAlgorithm?: string;
   inAppPurchaseData: string;
   developerChallenge: string;
@@ -259,6 +258,10 @@ export interface ConsumeOwnedPurchaseResult {
 }
 export interface StartIapActivityReq {
   productId?: string;
+}
+
+export interface BaseReq {
+  reservedInfor?: string;
 }
 
 export enum SignAlgorithmConstants {
